@@ -5,7 +5,7 @@ typedef enum{
     SWITCH_S1,
     SWITCH_S2,
     SWITCH_S3,
-    SWITCH_S4,
+
     SWITCH_nums
 }HSWITCH_enuSwitches;
 

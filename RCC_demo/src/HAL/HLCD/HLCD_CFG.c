@@ -1,0 +1,49 @@
+#include"./HAL/HLCD/HLCD_CFG.h"
+#include"./HAL/HLCD/HLCD.h"
+
+const HLCD_strPINCFG HLCD_strArrPin[NUM_LCDPINS]=
+{
+       [RS_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN5,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+    [EN_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN4,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [D4_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN0,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [D5_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN1,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [D6_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN2,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+           [D7_LCDPIN]={ 
+        .port=GPIOB,
+        .pin=GPIO_PIN3,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    }
+
+};

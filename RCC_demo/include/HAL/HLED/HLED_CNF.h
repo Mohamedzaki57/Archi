@@ -3,7 +3,10 @@
 
 typedef enum{
     firstLED,
-    socendLED,
+    secondLED,
+    thirdLED,
+    fourthLED,
+    fifthLED,
     NUMEROFLED
 }HLED_LEDS;
 #endif

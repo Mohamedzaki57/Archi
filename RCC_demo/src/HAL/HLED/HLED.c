@@ -1,5 +1,4 @@
 #include "./HAL/HLED/HLED.h"
-#include "./HAL/HLED/HLED_CNF.h"
 #include "./MCAL/GPIO/GPIO.h"
 #include "./MCAL/STK/STK.h"
 

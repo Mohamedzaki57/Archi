@@ -10,11 +10,32 @@ const HLED_strcfg HLED_strArr[NUMEROFLED] ={
         .outtype=PUSHPULL,
         .activestat=LOW_ACTIVEPIN
     },
-    [socendLED]={ 
-        .port=GPIOC,
-        .pin=GPIO_PIN14,
-        .speed=HIGH_SPEED,
+    [secondLED]={ 
+        .port=GPIOA,
+        .pin=GPIO_PIN0,
+        .speed=LOW_SPEED,
         .outtype=PUSHPULL,
-        .activestat=LOW_ACTIVEPIN
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [thirdLED]={ 
+        .port=GPIOA,
+        .pin=GPIO_PIN1,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [fourthLED]={ 
+        .port=GPIOA,
+        .pin=GPIO_PIN2,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
+    },
+       [fifthLED]={ 
+        .port=GPIOA,
+        .pin=GPIO_PIN3,
+        .speed=LOW_SPEED,
+        .outtype=PUSHPULL,
+        .activestat=HIGH_ACTIVEPIN
     }
 };
