@@ -31,7 +31,7 @@ HSWITCH_enuErrCode HSWITCH_enuReadStat(HSWITCH_strSwitches curSwitch, HSWItCH_en
     if (curStat == NULL)
         return HSWITCH_INVALIDPARAM;
 
-    GPIO_enuPinStat pinLevel;
+    GPIO_actvStat_t pinLevel;
 
     if (GPIO_enuPinRead(curSwitch.pin, curSwitch.port, &pinLevel) != GPIO_OK)
         return HSWITCh_FAILED;

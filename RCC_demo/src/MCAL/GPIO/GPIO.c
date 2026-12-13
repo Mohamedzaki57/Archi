@@ -3,7 +3,7 @@
 #include "./MCAL/GPIO/GPIO.h"
 #include "./MCAL/GPIO/GPIO_PRIV.h"
 
-GPIO_enuErrCode GPIO_enuPinWrite(GPIO_PORT port, GPIO_PIN pin, GPIO_enuPinStat stat)
+GPIO_errCode_t GPIO_enuPinWrite(GPIO_port_t port, GPIO_PIN pin, GPIO_actvStat_t stat)
 {
     if (port < GPIOA || port > GPIOH)
     {
@@ -29,7 +29,7 @@ GPIO_enuErrCode GPIO_enuPinWrite(GPIO_PORT port, GPIO_PIN pin, GPIO_enuPinStat s
 
     return GPIO_OK;
 }
-GPIO_enuErrCode GPIO_enuPinRead(GPIO_PORT port, GPIO_PIN loc_pinNum, volatile uint32_t *loc_read)
+GPIO_errCode_t GPIO_enuPinRead(GPIO_port_t port, GPIO_PIN loc_pinNum, volatile uint32_t *loc_read)
 {
     if ((uint32_t)port > GPIOH)
     {
@@ -45,7 +45,7 @@ GPIO_enuErrCode GPIO_enuPinRead(GPIO_PORT port, GPIO_PIN loc_pinNum, volatile ui
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_enuPortWrite(GPIO_PORT port, GPIO_enuPinStat stat)
+GPIO_errCode_t GPIO_enuPortWrite(GPIO_port_t port, GPIO_actvStat_t stat)
 {
     if ((uint32_t)port > GPIOH)
     {
@@ -70,7 +70,7 @@ GPIO_enuErrCode GPIO_enuPortWrite(GPIO_PORT port, GPIO_enuPinStat stat)
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_enuPortRead(GPIO_PORT port, uint32_t *loc_portRead)
+GPIO_errCode_t GPIO_enuPortRead(GPIO_port_t port, uint32_t *loc_portRead)
 {
     if ((uint32_t)port > GPIOH)
     {
@@ -83,7 +83,7 @@ GPIO_enuErrCode GPIO_enuPortRead(GPIO_PORT port, uint32_t *loc_portRead)
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_CFGSpeed(GPIO_PORT port, GPIO_PIN pin, GPIO_enuSPEED speed)
+GPIO_errCode_t GPIO_CFGSpeed(GPIO_port_t port, GPIO_PIN pin, GPIO_speedtyp_t speed)
 {
     if ((uint32_t)port > GPIOH)
         return GPIO_INVALIDPARAM;
@@ -98,7 +98,7 @@ GPIO_enuErrCode GPIO_CFGSpeed(GPIO_PORT port, GPIO_PIN pin, GPIO_enuSPEED speed)
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_CFGPUPD(GPIO_PORT port, GPIO_PIN pin, GPIO_enuPUPD pupd)
+GPIO_errCode_t GPIO_CFGPUPD(GPIO_port_t port, GPIO_PIN pin, GPIO_enuPUPD pupd)
 {
     if ((uint32_t)port > GPIOH)
         return GPIO_INVALIDPARAM;
@@ -113,7 +113,7 @@ GPIO_enuErrCode GPIO_CFGPUPD(GPIO_PORT port, GPIO_PIN pin, GPIO_enuPUPD pupd)
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_CFGPinMode(GPIO_PORT port, GPIO_PIN pin, GPIO_enuMODE mode)
+GPIO_errCode_t GPIO_CFGPinMode(GPIO_port_t port, GPIO_PIN pin, GPIO_mode_t mode)
 {
     if ((uint32_t)port > GPIOH)
         return GPIO_INVALIDPARAM;
@@ -128,7 +128,7 @@ GPIO_enuErrCode GPIO_CFGPinMode(GPIO_PORT port, GPIO_PIN pin, GPIO_enuMODE mode)
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_CFGOutType(GPIO_PORT port, GPIO_PIN pin, GPIO_enuOUTTYPE type)
+GPIO_errCode_t GPIO_CFGOutType(GPIO_port_t port, GPIO_PIN pin, GPIO_outType_t type)
 {
     if ((uint32_t)port > GPIOH)
         return GPIO_INVALIDPARAM;
@@ -143,7 +143,7 @@ GPIO_enuErrCode GPIO_CFGOutType(GPIO_PORT port, GPIO_PIN pin, GPIO_enuOUTTYPE ty
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_enuCFGAltern(GPIO_PORT port, GPIO_PIN pin, GPIO_enuAFR alter)
+GPIO_errCode_t GPIO_enuCFGAltern(GPIO_port_t port, GPIO_PIN pin, GPIO_altrntv_t alter)
 {
 
     if ((uint32_t)port > GPIOH)
@@ -171,7 +171,7 @@ GPIO_enuErrCode GPIO_enuCFGAltern(GPIO_PORT port, GPIO_PIN pin, GPIO_enuAFR alte
     return GPIO_OK;
 }
 
-GPIO_enuErrCode GPIO_InitPin(GPIO_strInit *str)
+GPIO_errCode_t GPIO_InitPin(GPIO_strInit *str)
 {
     if (str == NULL)
         return GPIO_NULLPTR;

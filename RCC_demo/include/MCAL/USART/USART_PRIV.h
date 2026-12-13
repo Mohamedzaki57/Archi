@@ -1,6 +1,6 @@
 #ifndef USART_PRIV_H
 #define USART_PRIV_H
-#include<stdint.h>
+#include <stdint.h>
 
 //////SR
 #define PE 0
@@ -14,11 +14,12 @@
 #define LBD 8
 #define CTS 9
 ///////DR
-#define DR 0
+#define DR_ 0
 //////////BRR
 #define DIV_Fraction 0
 #define DIV_Mantissa 4
-//cr1
+#define freq_multi 100000000
+// cr1
 #define SBK 0
 #define RWU 1
 #define RE 2
@@ -61,24 +62,22 @@
 #define PSC 0
 #define GT 8
 
+// usart 6 0x4001 1400 - 0x4001 17FF
+// usart 1 0x4001 1000 - 0x4001 13FF
+// usart 2 0x4000 4400 - 0x4000 47FF
 
-//usart 6 0x4001 1400 - 0x4001 17FF
-//usart 1 0x4001 1000 - 0x4001 13FF
-//usart 2 0x4000 4400 - 0x4000 47FF
+typedef struct
+{
 
-typedef struct{
+    volatile uint32_t SR;
+    volatile uint32_t DR;
+    volatile uint32_t BRR;
+    volatile uint32_t CR1;
+    volatile uint32_t CR2;
+    volatile uint32_t CR3;
 
-    uint32_t SR;
-    uint32_t DR;
-    uint32_t BRR;
-    uint32_t CR1;
-    uint32_t CR2;
-    uint32_t CR3;
-   
-}USART_REG;
+} USART_REG;
 
-USART_REG* const USARTS[3] ={(USART_REG *)0x4001000UL ,(USART_REG *)0x40004400,(USART_REG *)0x400114000UL};
-
-
+USART_REG *const USARTS[3] = {(USART_REG *)0x4001000UL, (USART_REG *)0x40004400, (USART_REG *)0x400114000UL};
 
 #endif

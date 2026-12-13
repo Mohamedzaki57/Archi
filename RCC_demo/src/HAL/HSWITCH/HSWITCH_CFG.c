@@ -28,9 +28,9 @@ const HSWITCH_strSwitches HSWITCH_strArr[SWITCH_nums]={
 };
 
 
-//    GPIO_PORT port;
-//     GPIO_PIN pin;
+//    GPIO_port_t port;
+//     GPIO_PINpin;
 //     GPIO_enuPUPD pupd;
-//     GPIO_enuPinStat activStat;
-//     GPIO_enuPinStat curStat;
-//     GPIO_enuPinStat prevStat;
+//     GPIO_actvStat_t activStat;
+//     GPIO_actvStat_t curStat;
+//     GPIO_actvStat_t prevStat;

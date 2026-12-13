@@ -26,10 +26,10 @@ typedef enum
 
 typedef struct
 {
-    GPIO_PORT port;
+    GPIO_port_t port;
     GPIO_PIN pin;
     GPIO_enuPUPD pupd;
-    GPIO_enuPinStat activStat;
+    GPIO_actvStat_t activStat;
 
 } HSWITCH_strSwitches;
 

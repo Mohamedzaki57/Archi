@@ -9,7 +9,7 @@ typedef enum{
     GPIOD,
     GPIOE,
     GPIOH
-}GPIO_PORT;
+}GPIO_port_t;
 
 typedef enum{
     GPIO_PIN0,
@@ -49,7 +49,7 @@ typedef enum{
     GPIO_AFR14,
     GPIO_AFR15
    
-}GPIO_enuAFR;
+}GPIO_altrntv_t;
 
 
 typedef enum{
@@ -57,24 +57,24 @@ typedef enum{
     GPIO_INVALIDPARAM,
     GPIO_TIMEOUT,
     GPIO_NULLPTR
-}GPIO_enuErrCode;
+}GPIO_errCode_t;
 
 typedef enum{
     LOW_ACTIVEPIN,
     HIGH_ACTIVEPIN
-}GPIO_enuPinStat;
+}GPIO_actvStat_t;
 
 typedef enum{
     PUSHPULL,
     OPENDRAIN
-}GPIO_enuOUTTYPE;
+}GPIO_outType_t;
 
 typedef enum{
     LOW_SPEED,
     MED_SPEED,
     HIGH_SPEED,
     VHIGH_SPEED
-}GPIO_enuSPEED;
+}GPIO_speedtyp_t;
 
 typedef enum{
     NOPUPD,
@@ -88,7 +88,7 @@ typedef enum{
     MODE_OUT,
     MODE_ALTER,
     MODE_ANALOG
-}GPIO_enuMODE;
+}GPIO_mode_t;
 
 typedef enum{
     AFRL,
@@ -96,25 +96,25 @@ typedef enum{
 }GPIO_enuALTER;
 
 typedef struct{
- GPIO_PORT   Init_port;
- GPIO_PIN   Init_pin;
- GPIO_enuMODE   Init_mode;
- GPIO_enuSPEED   Init_speed;
- GPIO_enuOUTTYPE   Init_outType;
+ GPIO_port_t   Init_port;
+ GPIO_PIN  Init_pin;
+ GPIO_mode_t   Init_mode;
+ GPIO_speedtyp_t   Init_speed;
+ GPIO_outType_t   Init_outType;
  uint32_t   Init_AFR;
  GPIO_enuPUPD   Init_PUPD;
 }GPIO_strInit;
 
-GPIO_enuErrCode GPIO_enuPinWrite( GPIO_PORT port , GPIO_PIN pin ,GPIO_enuPinStat stat);
-GPIO_enuErrCode GPIO_enuPinRead( GPIO_PORT port ,  GPIO_PIN loc_pinNum ,volatile uint32_t *loc_read );
-GPIO_enuErrCode GPIO_enuPortWrite(GPIO_PORT port, GPIO_enuPinStat stat);
-GPIO_enuErrCode GPIO_enuPortRead(GPIO_PORT port, uint32_t *loc_portRead);
-GPIO_enuErrCode GPIO_CFGSpeed(GPIO_PORT port, GPIO_PIN pin, GPIO_enuSPEED speed);
-GPIO_enuErrCode GPIO_CFGPUPD(GPIO_PORT port, GPIO_PIN pin, GPIO_enuPUPD pupd);
-GPIO_enuErrCode GPIO_CFGPinMode(GPIO_PORT port, GPIO_PIN pin, GPIO_enuMODE mode);
-GPIO_enuErrCode GPIO_CFGOutType(GPIO_PORT port, GPIO_PIN pin, GPIO_enuOUTTYPE type);
-GPIO_enuErrCode GPIO_enuCFGAltern(GPIO_PORT port, GPIO_PIN pin, GPIO_enuAFR alter);
-GPIO_enuErrCode GPIO_InitPin(GPIO_strInit * str);
+GPIO_errCode_t GPIO_enuPinWrite( GPIO_port_t port , GPIO_PIN pin ,GPIO_actvStat_t stat);
+GPIO_errCode_t GPIO_enuPinRead( GPIO_port_t port ,  GPIO_PIN loc_pinNum ,volatile uint32_t *loc_read );
+GPIO_errCode_t GPIO_enuPortWrite(GPIO_port_t port, GPIO_actvStat_t stat);
+GPIO_errCode_t GPIO_enuPortRead(GPIO_port_t port, uint32_t *loc_portRead);
+GPIO_errCode_t GPIO_CFGSpeed(GPIO_port_t port, GPIO_PIN pin, GPIO_speedtyp_t speed);
+GPIO_errCode_t GPIO_CFGPUPD(GPIO_port_t port, GPIO_PIN pin, GPIO_enuPUPD pupd);
+GPIO_errCode_t GPIO_CFGPinMode(GPIO_port_t port, GPIO_PIN pin, GPIO_mode_t mode);
+GPIO_errCode_t GPIO_CFGOutType(GPIO_port_t port, GPIO_PIN pin, GPIO_outType_t type);
+GPIO_errCode_t GPIO_enuCFGAltern(GPIO_port_t port, GPIO_PIN pin, GPIO_altrntv_t alter);
+GPIO_errCode_t GPIO_InitPin(GPIO_strInit * str);
 
 
 

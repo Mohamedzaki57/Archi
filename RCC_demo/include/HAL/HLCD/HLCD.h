@@ -65,11 +65,11 @@ typedef enum{
 }HLCD_enuWRITE;
 typedef struct
 {
-    GPIO_PORT port;
+    GPIO_port_t port;
     GPIO_PIN pin;
-    GPIO_enuSPEED speed;
-    GPIO_enuOUTTYPE outtype;
-    GPIO_enuPinStat activestat;
+    GPIO_speedtyp_t speed;
+    GPIO_outType_t outtype;
+    GPIO_actvStat_t activestat;
 } HLCD_strPINCFG;
 
 
