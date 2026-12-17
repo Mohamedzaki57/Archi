@@ -171,7 +171,7 @@ GPIO_errCode_t GPIO_enuCFGAltern(GPIO_port_t port, GPIO_PIN pin, GPIO_altrntv_t 
     return GPIO_OK;
 }
 
-GPIO_errCode_t GPIO_InitPin(GPIO_strInit *str)
+GPIO_errCode_t GPIO_InitPin(const GPIO_strInit *str) 
 {
     if (str == NULL)
         return GPIO_NULLPTR;
@@ -179,11 +179,10 @@ GPIO_errCode_t GPIO_InitPin(GPIO_strInit *str)
         return GPIO_INVALIDPARAM;
     if (!GPIO_CFGSpeed(str->Init_port, str->Init_pin, str->Init_speed))
         return GPIO_INVALIDPARAM;
-     if (!GPIO_CFGPUPD(str->Init_port, str->Init_pin, str->Init_PUPD))
+    if (!GPIO_CFGPUPD(str->Init_port, str->Init_pin, str->Init_PUPD))
         return GPIO_INVALIDPARAM;
     if (!GPIO_enuCFGAltern(str->Init_port, str->Init_pin, str->Init_AFR))
         return GPIO_INVALIDPARAM;
-
     if (!GPIO_CFGPinMode(str->Init_port, str->Init_pin, str->Init_mode))
         return GPIO_INVALIDPARAM;
 

@@ -14,7 +14,7 @@ NVIC_enuErrCode NVIC_EnableIRQ(NVIC_IQR_enu IRQn)
 NVIC_enuErrCode NVIC_DisableIRQ(NVIC_IQR_enu IRQn)
 {
 
-    if (IRQn < WWDG_IRQn || IRQn > SPI4_IRQn)
+    if (IRQn < WWDG_IRQn || IRQn > SPI4_IRQn) 
         return NVIC_INVALPARAM;
 
     NVIC->NVIC_ICER[IRQn / NVIC_mod] |= (1 << IRQn % NVIC_mod);

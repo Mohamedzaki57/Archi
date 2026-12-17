@@ -1,61 +1,58 @@
 #include "./MCAL/USART/USART_PRIV.h"
 #include "./MCAL/USART/USART.h"
+#include"./MCAL/USART/USART_CFG.h"
 
-
-USART_enuERRCODE USART_Init(USARTS_enums USARTx , uint32_t BaudRate)
+USART_enuErrCode_t USART_Init(USARTS_enums USARTx )
 {
 
-     /////boud rate 
-    uint32_t loc_usartDiv = 0;
-    uint8_t freq =0;
+    if((uint8_t)USARTx>2) return USART_INVALIDPARAM;
 
-    RCC_enuPeripheralCLK(GPIOAEN,CLK_ON,AHB1);
-    if(USARTx==USART1)
-    {
-        RCC_enuPeripheralCLK(USART1EN,CLK_ON,APB2);
-        RCC_enuGetSysCLKFreq(&freq);
-        loc_usartDiv=(freq*freq_multi)/((8*((USARTS[USARTx]->CR1 & (1UL << OVER8) ) *2)) * BaudRate);
-        
+    ///////////////rcc configration/////////////////////////
+    if(RCC_enuPeripheralCLK(&USART_arr[USARTx].TXPIN.Init_port,USART_arr[USARTx].stat,USART_arr[USARTx].bus) !=RCC_OK) return USART_ERROR;
+    if(RCC_enuPeripheralCLK(&USART_arr[USARTx].RXPIN.Init_port,USART_arr[USARTx].stat,USART_arr[USARTx].bus) !=RCC_OK) return USART_ERROR;
+    if(RCC_enuPeripheralCLK(USART_arr[USARTx].preph,USART_arr[USARTx].stat,USART_arr[USARTx].bus) !=RCC_OK) return USART_ERROR;
+    /////////////////gpio cnfg//////////////////////////////
+    if(GPIO_InitPin(&USART_arr[USARTx].TXPIN) !=GPIO_OK) return USART_ERROR;
+    if(GPIO_InitPin(&USART_arr[USARTx].RXPIN) !=GPIO_OK) return USART_ERROR;
+    /////////////////////control register confg/////////////
+    CLRREG(USARTS[USARTx]->CR1)
+    SETBIT(USARTS[USARTx]->CR1,RE);
+    SETBIT(USARTS[USARTx]->CR1,TE);
+    SETBIT(USARTS[USARTx]->CR1,IDLEIE);
+    SETBIT(USARTS[USARTx]->CR1,RXNEIE);
+    SETBIT(USARTS[USARTx]->CR1,PCE);
+    CLRBIT(USARTS[USARTx]->CR1,M);
+    CLRBIT(USARTS[USARTx]->CR1,OVER8);
+    ////////////////////control register 2 confg////////////
+    CLRREG(USARTS[USARTx]->CR2);
+    ////////////////////control register 3 confg////////////
+    CLRREG(USARTS[USARTx]->CR3);
+    SETBIT(USARTS[USARTx]->CR3,DMAR);
+    SETBIT(USARTS[USARTx]->CR3,DMAT);
+    ////////////////////baud rate confg/////////////////////
+    uint32_t freq =0;
+    uint32_t loc_usartdiv = 0;   
+    uint32_t loc_divfrac=0;
+    uint32_t loc_divMantissa=0;
+    if(RCC_enuGetSysCLKFreq(&freq) !=RCC_OK) return USART_ERROR;
+    loc_usartdiv=(freq*freq_multi)/(8* (2 * GETBIT(USARTS[USARTx]->CR1,OVER8)) * USART_arr[USARTx].baud_rate);
+    loc_divfrac = round((loc_usartdiv%(10*freq_multi))/freq_multi);
+    loc_divMantissa=(loc_usartdiv/freq_multi);
+    SETMSK(USARTS[USARTx]->BRR,DIV_Fraction,loc_divfrac);
+    SETMSK(USARTS[USARTx]->BRR,DIV_Fraction,loc_divMantissa);
+    ////////////gard time and prescaler register////////////
+    CLRREG(USARTS[USARTx]->GTPR);
+    SETMSK(USARTS[USARTx]->GTPR,PSC,PSC2);
+    /////////////////////FINAL STEP/////////////////////////
+    SETBIT(USARTS[USARTx]->CR1,UE);
 
-    }
-    else if(USARTx==USART2){
-        RCC_enuPeripheralCLK(USART2EN,CLK_ON,APB1);
-
-    }
-    else if(USARTx==USART6)
-    {
-        RCC_enuPeripheralCLK(USART6EN,CLK_ON,APB2);
-
-    }
-
-    if(GPIO_CFGPinMode(GPIOA,GPIO_PIN2,MODE_ALTER) !=GPIO_OK) return USART_ERROR;
-
-    if(GPIO_CFGPinMode(GPIOA,GPIO_PIN3,MODE_ALTER) !=GPIO_OK) return USART_ERROR;
-    if(GPIO_enuCFGAltern(GPIOA,GPIO_PIN2,GPIO_PIN2) !=GPIO_OK) return USART_ERROR;
-    if(GPIO_enuCFGAltern(GPIOA,GPIO_PIN3,GPIO_PIN3) !=GPIO_OK) return USART_ERROR;
-    
-
-    USARTS[USARTx]->CR1 &=~0xFF;
-
-   
-                
-    USARTS[USARTx]->BRR = BaudRate;
-    USARTS[USARTx]->CR1 |= (1<<RE) | (1<<TE);
-    USARTS[USARTx]->CR1 |= (1<<RXNEIE);
-    USARTS[USARTx]->CR1 |=(1<<TXEIE);
-     USARTS[USARTx]->CR1 |=(1<<UE) ;
-    USARTS[USARTx]->CR3 |=(1<<DMAT) |(1<<DMAR);
-
-   
-    
   
-
     return USART_OK;
 }
 
-USART_enuERRCODE USART_SendData(USARTS_enums USARTx , uint16_t *Data )
+USART_enuErrCode_t USART_SendData(USARTS_enums USARTx , uint16_t *Data )
 {
-    // while (!(USARTS[USARTx]->ISR & (1<<TXE)));
+    
 
 USARTS[USARTx]->DR = *Data;
     
@@ -66,7 +63,7 @@ USARTS[USARTx]->DR = *Data;
    
     return USART_OK;
 }
-USART_enuERRCODE USART_ReceiveData(USARTS_enums USARTx , uint16_t *Data )
+USART_enuErrCode_t USART_ReceiveData(USARTS_enums USARTx , uint16_t *Data )
 {
     USARTS[USARTx]->CR1 |= (1<<RXNEIE);
     USARTS[USARTx]->CR1 |= (1<<TCIE);

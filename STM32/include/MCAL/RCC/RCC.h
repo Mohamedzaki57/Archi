@@ -107,7 +107,7 @@ typedef enum
 
     //APB2
     TIM1EN,
-    USART1EN=4,
+    USART1EN=4, 
     USART6EN,
     ADC1EN=8,
     SDIOEN=11,

@@ -45,7 +45,6 @@
 #define LSIRDY 1
 #define LSION 0
 
-
 #define MCO1PRE 24
 #define MCO2PRE 25
 #define MCO3PRE 26
@@ -54,6 +53,8 @@
 #define GPIOCRST 2
 #define GPIOBRST 1
 #define GPIOARST 0
+/////////NEEDED/////////
+#define FREQMULTI 1000000
 
 
 typedef struct

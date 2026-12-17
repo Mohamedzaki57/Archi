@@ -17,7 +17,7 @@ RCC_errcode RCC_enuSlktSysClk(RCC_Clk clk)
     if ((clk == HSI)) // if hsi and ready , make it on and switch   && (RCC->CR & (1 << HSIRDY))
     {
 
-      SetBit(RCC->CR, HSION);             // in bit math function set and on reg << by bit
+      SetBit(RCC->CR, HSION); // in bit math function set and on reg << by bit
       while (!(RCC->CR & (1 << HSIRDY)))
       {
         if (loc_timeOut)
@@ -46,7 +46,7 @@ RCC_errcode RCC_enuSlktSysClk(RCC_Clk clk)
       return RCC_OK;
     }
 
-  else if (clk == HSE) //&& (RCC->CR & (1 << HSERDY))
+    else if (clk == HSE) //&& (RCC->CR & (1 << HSERDY))
     {
 
       SetBit(RCC->CR, HSEON);
@@ -79,10 +79,10 @@ RCC_errcode RCC_enuSlktSysClk(RCC_Clk clk)
       return RCC_OK;
     }
 
-  else if (clk == PLL)
-{
-    if (RCC->PLLCFGR & (1U << PLLSRC))
+    else if (clk == PLL)
     {
+      if (RCC->PLLCFGR & (1U << PLLSRC))
+      {
         /* PLL source is HSE */
 
         SetBit(RCC->CR, HSEON);
@@ -91,14 +91,14 @@ RCC_errcode RCC_enuSlktSysClk(RCC_Clk clk)
 
         while (!(RCC->CR & (1U << HSERDY)))
         {
-            if (loc_timeOut == 0U)
-                return RCC_Timeout;
+          if (loc_timeOut == 0U)
+            return RCC_Timeout;
 
-            loc_timeOut--;
+          loc_timeOut--;
         }
-    }
-    else
-    {
+      }
+      else
+      {
         /* PLL source is HSI */
 
         SetBit(RCC->CR, HSION);
@@ -107,60 +107,59 @@ RCC_errcode RCC_enuSlktSysClk(RCC_Clk clk)
 
         while (!(RCC->CR & (1U << HSIRDY)))
         {
-            if (loc_timeOut == 0U)
-                return RCC_Timeout;
+          if (loc_timeOut == 0U)
+            return RCC_Timeout;
 
-            loc_timeOut--;
+          loc_timeOut--;
         }
-    }
+      }
 
-    /* Enable PLL */
+      /* Enable PLL */
 
-    SetBit(RCC->CR, PLLON);
+      SetBit(RCC->CR, PLLON);
 
-    loc_timeOut = TIMEOUT;
+      loc_timeOut = TIMEOUT;
 
-    while (!(RCC->CR & (1U << PLLRDY)))
-    {
+      while (!(RCC->CR & (1U << PLLRDY)))
+      {
         if (loc_timeOut == 0U)
-            return RCC_Timeout;
+          return RCC_Timeout;
 
         loc_timeOut--;
-    }
+      }
 
-    /* Select PLL */
+      /* Select PLL */
 
-    RCC->CFGR &= ~SW_MASK;
+      RCC->CFGR &= ~SW_MASK;
 
-    RCC->CFGR |= (((uint32_t)PLL << SWbit) & SW_MASK);
+      RCC->CFGR |= (((uint32_t)PLL << SWbit) & SW_MASK);
 
-    loc_timeOut = TIMEOUT;
+      loc_timeOut = TIMEOUT;
 
-    while ((RCC->CFGR & SWS_MASK) !=
-           (((uint32_t)PLL << SWSbit) & SWS_MASK))
-    {
+      while ((RCC->CFGR & SWS_MASK) !=
+             (((uint32_t)PLL << SWSbit) & SWS_MASK))
+      {
         if (loc_timeOut == 0U)
-            return RCC_Timeout;
+          return RCC_Timeout;
 
         loc_timeOut--;
-    }
+      }
 
-    return RCC_OK;
+      return RCC_OK;
     }
-  else
+    else
     {
       return RCC_CLKNotready;
     }
-  
- }
+  }
 }
 
 RCC_errcode RCC_enuClkCtrl(RCC_Clk clk, RCC_enuClkStatus status)
 {
   uint32_t loc_timeOut = TIMEOUT;
-  uint32_t loc_cfgr=RCC->CFGR;
+  uint32_t loc_cfgr = RCC->CFGR;
   if (!(clk == HSI || clk == HSE || clk == PLL) || !(status == CLK_ON || status == CLK_OFF))
-  { 
+  {
     return RCC_Invalidparam;
   }
   else
@@ -234,10 +233,16 @@ RCC_errcode RCC_enuClkCtrl(RCC_Clk clk, RCC_enuClkStatus status)
         //   RCC->PLLCFGR |= (1 << PLLSRC);
         // }
 
-        if(((loc_cfgr&SWS_MASK)>>SWSbit)== HSI){return RCC_clkInUse;}
-        if(!(RCC->PLLCFGR & (1U << PLLSRC)) && (RCC->CR & (1<<PLLON))){return RCC_clkInUse;} //PLL on and use it 
+        if (((loc_cfgr & SWS_MASK) >> SWSbit) == HSI)
+        {
+          return RCC_clkInUse;
+        }
+        if (!(RCC->PLLCFGR & (1U << PLLSRC)) && (RCC->CR & (1 << PLLON)))
+        {
+          return RCC_clkInUse;
+        } // PLL on and use it
 
-        (RCC->CR) &=~ (1 << HSION);
+        (RCC->CR) &= ~(1 << HSION);
         loc_timeOut = TIMEOUT;
         while (RCC->CR & (1 << HSIRDY))
         {
@@ -259,8 +264,14 @@ RCC_errcode RCC_enuClkCtrl(RCC_Clk clk, RCC_enuClkStatus status)
         //   RCC_enuSlktSysClk(HSI);
         //   RCC->PLLCFGR &= ~(1 << PLLSRC);
         // }
-        if(((loc_cfgr&SWS_MASK)>>SWSbit)== HSE){return RCC_clkInUse;}
-        if(RCC->PLLCFGR & (1U << PLLSRC) && (RCC->CR & (1<<PLLON))){return RCC_clkInUse;} //PLL on and use it 
+        if (((loc_cfgr & SWS_MASK) >> SWSbit) == HSE)
+        {
+          return RCC_clkInUse;
+        }
+        if (RCC->PLLCFGR & (1U << PLLSRC) && (RCC->CR & (1 << PLLON)))
+        {
+          return RCC_clkInUse;
+        } // PLL on and use it
         (RCC->CR) &= ~(1 << HSEON);
         loc_timeOut = TIMEOUT;
         while (RCC->CR & (1 << HSERDY))
@@ -282,8 +293,14 @@ RCC_errcode RCC_enuClkCtrl(RCC_Clk clk, RCC_enuClkStatus status)
         // {
         //   return RCC_clkInUse;
         // }
-        if(((loc_cfgr&SWS_MASK)>>SWSbit)== PLL){return RCC_clkInUse;}
-        if(!(RCC->PLLCFGR & (1U << PLLSRC))){return RCC_clkInUse;} //PLL on and use it 
+        if (((loc_cfgr & SWS_MASK) >> SWSbit) == PLL)
+        {
+          return RCC_clkInUse;
+        }
+        if (!(RCC->PLLCFGR & (1U << PLLSRC)))
+        {
+          return RCC_clkInUse;
+        } // PLL on and use it
         (RCC->CR) &= ~(1 << PLLON);
         loc_timeOut = TIMEOUT;
         while (RCC->CR & (1 << PLLRDY))
@@ -348,16 +365,18 @@ RCC_errcode RCC_enuPLL_CNFG(volatile RCC_strPll *ref_str) // we can change m,n,p
     return RCC_Invalidparam;
   }
   VCOin = SRC / ref_str->PLL_u32M;
-  if ((SRC < ((uint32_t)ref_str->PLL_u32M) || SRC > 2 * ((uint32_t)ref_str->PLL_u32M) ) )
+  if ((SRC < ((uint32_t)ref_str->PLL_u32M) || SRC > 2 * ((uint32_t)ref_str->PLL_u32M)))
   {
     // volatile uint32_t cond1= SRC < ((uint32_t)ref_str->PLL_u32M);
     //     volatile uint32_t cond2= SRC > 2 * ((uint32_t)ref_str->PLL_u32M);
     return RCC_Invalidparam;
   }
-  if (ref_str->PLL_u32N > 432 || ref_str->PLL_u32N < 192) return RCC_Invalidparam;
+  if (ref_str->PLL_u32N > 432 || ref_str->PLL_u32N < 192)
+    return RCC_Invalidparam;
 
   VCOout = VCOin * ref_str->PLL_u32N;
-  if (VCOout < 192 || VCOout > 432) return RCC_Invalidparam;
+  if (VCOout < 192 || VCOout > 432)
+    return RCC_Invalidparam;
 
   if (ref_str->PLL_u32Q > 15 || ref_str->PLL_u32Q < 2)
   {
@@ -422,7 +441,7 @@ RCC_errcode RCC_enuPeripheralCLK(RCC_periph prph, RCC_enuClkStatus stat, RCC_bus
       RCC->APB2ENR |= (1UL << prph);
       break;
     default:
-    return RCC_Invalidparam;
+      return RCC_Invalidparam;
     }
   }
   else
@@ -442,7 +461,7 @@ RCC_errcode RCC_enuPeripheralCLK(RCC_periph prph, RCC_enuClkStatus stat, RCC_bus
       RCC->APB2ENR &= ~(1UL << prph);
       break;
     default:
-    return RCC_Invalidparam;
+      return RCC_Invalidparam;
     }
   }
   return RCC_OK;
@@ -459,14 +478,16 @@ RCC_errcode RCC_enuGetSysCLKFreq(uint32_t *f) ////
   switch ((RCC->CFGR & SWS_MASK) >> SWSbit)
   {
   case HSE:
-    *f = HSE_default;
+  {
+    *f = HSE_default * FREQMULTI;
     return RCC_OK;
+  }
 
   case HSI:
-
-    *f = HSI_default;
+  {
+    *f = HSI_default * FREQMULTI;
     return RCC_OK;
-
+  }
   case PLL:
   {
 
@@ -479,7 +500,7 @@ RCC_errcode RCC_enuGetSysCLKFreq(uint32_t *f) ////
     RCC_Clk c = (loc_pll & (1 << PLLSRC)) ? HSE_default : HSI_default;
 
     uint32_t VCout = ((uint32_t)c * n) / m;
-    *f = (VCout / p);
+    *f = (VCout / p) * FREQMULTI;
 
     return RCC_OK;
   }
@@ -490,57 +511,54 @@ RCC_errcode RCC_enuGetSysCLKFreq(uint32_t *f) ////
 
 RCC_errcode RCC_enuGetResetCause(RCC_Resetcause *r)
 {
-   uint32_t loc_csr = RCC->CSR;
-   if(r==NULL){return RCC_Invalidparam;}
-   
-  
+  uint32_t loc_csr = RCC->CSR;
+  if (r == NULL)
+  {
+    return RCC_Invalidparam;
+  }
+
   if (loc_csr & (1 << LPWRRSTF))
   {
-    *r= LPWRRSTF;
-  
+    *r = LPWRRSTF;
   }
 
   if (loc_csr & (1 << WWDGRSTF))
   {
     *r = WWDGRSTF;
-   
   }
   else if (loc_csr & (1 << IWDGRSTF))
   {
-    *r= IWDGRSTF;
-   
+    *r = IWDGRSTF;
   }
   else if (loc_csr & (1 << SFTRSTF))
   {
 
-    *r= SFTRSTF;
-   
+    *r = SFTRSTF;
   }
   else if (loc_csr & (1 << PORRSTF))
   {
     *r = PORRSTF;
-    
   }
   else if (loc_csr & (1 << PINRSTF))
   {
     *r = PINRSTF;
-    
   }
   else if (loc_csr & (1 << BORRSTF))
   {
     *r = BORRSTF;
-    
   }
-     return RCC_OK;
+  return RCC_OK;
 }
 
 RCC_errcode RCC_enuGetCLKstat(RCC_Ready_status *r)
 {
-  if(r==NULL){return RCC_Invalidparam;}
-  uint32_t loc_cr = RCC->CR;
-  if (loc_cr & (1 << PLLRDY) ||loc_cr & (1 << HSERDY) ||loc_cr & (1 << HSIRDY))
+  if (r == NULL)
   {
-    
+    return RCC_Invalidparam;
+  }
+  uint32_t loc_cr = RCC->CR;
+  if (loc_cr & (1 << PLLRDY) || loc_cr & (1 << HSERDY) || loc_cr & (1 << HSIRDY))
+  {
 
     *r = CLK_Ready;
     return RCC_OK;
@@ -554,29 +572,28 @@ RCC_errcode RCC_enuGetCLKstat(RCC_Ready_status *r)
 
 RCC_errcode RCC_enuGetSysCLK(RCC_Clk *r)
 {
-  if(r==NULL){ return RCC_Invalidparam;}
+  if (r == NULL)
+  {
+    return RCC_Invalidparam;
+  }
   volatile uint32_t loc_cfgr = RCC->CFGR;
 
-
-
-  switch ((loc_cfgr & SWS_MASK)>>SWSbit)
+  switch ((loc_cfgr & SWS_MASK) >> SWSbit)
   {
   case HSE:
-      *r=HSE;
-       break;
+    *r = HSE;
+    break;
   case HSI:
-      *r=HSI;
-       break;
+    *r = HSI;
+    break;
   case PLL:
-      *r= PLL;
-       break;
-  
+    *r = PLL;
+    break;
+
   default:
     return RCC_Invalidparam;
-    
   }
   return RCC_OK;
-  
 }
 
 RCC_errcode RCC_enuSetPrescaler(RCC_buses bus, RCC_busPrescaler pres)
@@ -596,7 +613,7 @@ RCC_errcode RCC_enuSetPrescaler(RCC_buses bus, RCC_busPrescaler pres)
       return RCC_Invalidparam;
     }
 
-    RCC->CFGR &=~(div512 << HPRE);
+    RCC->CFGR &= ~(div512 << HPRE);
     RCC->CFGR |= (pres << HPRE);
     return RCC_OK;
 
@@ -606,22 +623,22 @@ RCC_errcode RCC_enuSetPrescaler(RCC_buses bus, RCC_busPrescaler pres)
       return RCC_Invalidparam;
     }
 
-    RCC->CFGR &=~(APB_div16 << PPRE1);
+    RCC->CFGR &= ~(APB_div16 << PPRE1);
     RCC->CFGR |= (pres << PPRE1);
     return RCC_OK;
-  
+
   case APB2:
     if (pres < APB_notDiv || pres > APB_div16)
     {
       return RCC_Invalidparam;
     }
 
-    RCC->CFGR &=~(APB_div16 << PPRE2);
+    RCC->CFGR &= ~(APB_div16 << PPRE2);
     RCC->CFGR |= (pres << PPRE2);
     return RCC_OK;
 
   default:
-   return RCC_Invalidparam;
+    return RCC_Invalidparam;
     break;
   }
 }

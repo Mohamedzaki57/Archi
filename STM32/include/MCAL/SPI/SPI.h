@@ -2,6 +2,7 @@
 #define SPI_H
 #include<stdint.h>
 #include"./MCAL/GPIO/GPIO.h"
+#include"./MCAL/RCC/RCC.h"
 
 typedef enum{
 
@@ -9,19 +10,20 @@ typedef enum{
     SPI_INVALIDPARAM,
     SPI_FAILED,
     SPI_NULLPTR,
-    SPI_TIMEOUT
+    SPI_ERROR,
+    SPI_TIMEOUT 
 }SPI_enuErrCode_t;
 
 typedef struct 
 {
-    GPIO_port_t port;
-    GPIO_PIN mosi;
-    GPIO_PIN miso;
-    GPIO_PIN nss;
-    GPIO_PIN clk;
-    GPIO_mode_t mode;
-    GPIO_outType_t type;
-    GPIO_altrntv_t altr;
+  
+    GPIO_strInit mosi;
+    GPIO_strInit miso;
+    GPIO_strInit nss;
+    GPIO_strInit clk;
+    RCC_enuClkStatus stat;
+    RCC_periph preph;
+    RCC_buses bus;
 
 
 }SPI_strCfg_t;
@@ -30,11 +32,12 @@ typedef enum{
     SPI1,
     SPI2,
     SPI3,
-    SPI4
+    SPI4, 
+    SPINUMS
 }SPI_enuSPIs_t;
 
-SPI_enuErrCode_t SPI_init(SPI_strCfg_t*);
-SPI_enuErrCode_t SPI_receive() ;
+SPI_enuErrCode_t SPI_init(SPI_enuSPIs_t);
+SPI_enuErrCode_t SPI_enuSendReceive(SPI_enuSPIs_t);
 SPI_enuErrCode_t SPI_send();
 SPI_enuErrCode_t SPI_;
 

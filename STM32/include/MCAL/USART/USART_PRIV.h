@@ -2,7 +2,9 @@
 #define USART_PRIV_H
 #include <stdint.h>
 
-//////SR
+//////////////Registers///////////
+
+//////SR/////////////
 #define PE 0
 #define FE 1
 #define NF 2
@@ -14,11 +16,10 @@
 #define LBD 8
 #define CTS 9
 ///////DR
-#define DR_ 0
+#define DR 0
 //////////BRR
 #define DIV_Fraction 0
 #define DIV_Mantissa 4
-#define freq_multi 100000000
 // cr1
 #define SBK 0
 #define RWU 1
@@ -58,23 +59,32 @@
 #define CTSE 9
 #define CTSIE 10
 #define ONEBIT 11
-/////GTPR
+//////////GTPR////////////////////
 #define PSC 0
 #define GT 8
-
-// usart 6 0x4001 1400 - 0x4001 17FF
-// usart 1 0x4001 1000 - 0x4001 13FF
-// usart 2 0x4000 4400 - 0x4000 47FF
+////////////MATH_CFG//////////////
+#define SETBIT(REG,BIT)REG|=(1U<<BIT)
+#define CLRBIT(REG,BIT)REG&=~(1U<<BIT)
+#define GETBIT(REG,BIT)REG&(1U<<BIT)
+#define SETMSK(REG,SBIT,VAL)REG|=(VAL<<SBIT)
+#define CLRMSK(REG,SBIT,VAL)REG&=~(0xFFU<<SBIT)
+#define CLRREG(REG)REG&=~(0xFFU)
+//////////NEEDED//////////////////
+#define freq_multi 100U
+#define PSC2 1U
+#define PSC4 2U
+#define PSC6 3U
 
 typedef struct
 {
 
     volatile uint32_t SR;
-    volatile uint32_t DR;
+    volatile uint32_t USART_DR;
     volatile uint32_t BRR;
     volatile uint32_t CR1;
     volatile uint32_t CR2;
     volatile uint32_t CR3;
+    volatile uint32_t GTPR;
 
 } USART_REG;
 

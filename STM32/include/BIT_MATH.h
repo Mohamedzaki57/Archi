@@ -1,0 +1,14 @@
+#ifndef _BIT_MATH_H
+#define _BIT_MATH_H
+
+#define SETBIT(REG,BIT)REG|=(1U<<BIT)
+#define CLRBIT(REG,BIT)REG&=~(1U<<BIT)
+#define GETBIT(REG,BIT)REG&(1U<<BIT)
+#define SETMSK(REG,SBIT,VAL)REG|=(VAL<<SBIT)
+#define CLRMSK(REG,SBIT,VAL)REG&=~(VAL<<SBIT)
+#define CLRREG(REG)REG=~(0xFFU)
+#define SETREG(REG)REG=(0xFFU)
+#define SETREGV(REG,VAL)REG=VAL
+
+
+#endif

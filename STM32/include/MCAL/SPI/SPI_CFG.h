@@ -2,30 +2,161 @@
 #define SPI_CFG_H
 #include"./MCAL/SPI/SPI.h"
 
-const SPI_strCfg_t SPIx[3]{
-    [0]={
-        .mosi=GPIO_PIN5,
-        .miso=GPIO_PIN6,
-        .port=GPIOA,
-        .type=OPENDRAIN,
-        .altr=GPIO_AFR5,
+const SPI_strCfg_t SPI_arr[SPINUMS]={
+    [SPI1]={
+        .clk={
+            .Init_pin=GPIO_PIN4,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .mosi={
+            .Init_pin=GPIO_PIN5,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .miso={
+            .Init_pin=GPIO_PIN6,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .nss={
+            .Init_pin=GPIO_PIN7,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },  
+        .stat=CLK_ON,
+        .preph=SPI1EN,
+        .bus=APB2,
         
     },
-        [1]={
-        .mosi=GPIO_PIN5,
-        .miso=GPIO_PIN6,
-        .port=GPIOA,
-        .type=OPENDRAIN,
-        .altr=GPIO_AFR5,
+        [SPI2]={
+        .clk={
+            .Init_pin=GPIO_PIN8,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .mosi={
+            .Init_pin=GPIO_PIN9,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .miso={
+            .Init_pin=GPIO_PIN10,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .nss={
+            .Init_pin=GPIO_PIN11,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },  
+        .stat=CLK_ON,
+        .preph=SPI2EN,
+        .bus=APB1,
+
+
         
     },
-        [2]={
-        .mosi=GPIO_PIN5,
-        .miso=GPIO_PIN6,
-        .port=GPIOA,
-        .type=OPENDRAIN,
-        .altr=GPIO_AFR5,
+        [SPI3]={
+        .clk={
+            .Init_pin=GPIO_PIN4,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .mosi={
+            .Init_pin=GPIO_PIN5,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .miso={
+            .Init_pin=GPIO_PIN6,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .nss={
+            .Init_pin=GPIO_PIN7,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },  
+        .stat=CLK_ON,
+        .preph=SPI3EN,
+        .bus=APB1,
         
     },
-}
+       
+        [SPI4]={
+        .clk={
+            .Init_pin=GPIO_PIN4,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .mosi={
+            .Init_pin=GPIO_PIN5,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .miso={
+            .Init_pin=GPIO_PIN6,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },
+        .nss={
+            .Init_pin=GPIO_PIN7,
+            .Init_port=GPIOA,
+            .Init_AFR=GPIO_AFR6,
+            .Init_mode=MODE_ALTER,
+            .Init_outType=OPENDRAIN,
+            .Init_PUPD=PULLUP,
+        },  
+        .stat=CLK_ON,
+        .preph=SPI4EN,
+        .bus=APB2,
+        
+    }
+};
 #endif

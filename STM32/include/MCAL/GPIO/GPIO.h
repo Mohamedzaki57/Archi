@@ -1,12 +1,12 @@
 #ifndef GPIO_H
 #define GPIO_H
 #include <stdio.h>
-
+#include<stdint>
 typedef enum{
     GPIOA,
     GPIOB,
     GPIOC,
-    GPIOD,
+    GPIOD, 
     GPIOE,
     GPIOH
 }GPIO_port_t;
@@ -101,7 +101,7 @@ typedef struct{
  GPIO_mode_t   Init_mode;
  GPIO_speedtyp_t   Init_speed;
  GPIO_outType_t   Init_outType;
- uint32_t   Init_AFR;
+ GPIO_altrntv_t   Init_AFR;
  GPIO_enuPUPD   Init_PUPD;
 }GPIO_strInit;
 
@@ -114,7 +114,7 @@ GPIO_errCode_t GPIO_CFGPUPD(GPIO_port_t port, GPIO_PIN pin, GPIO_enuPUPD pupd);
 GPIO_errCode_t GPIO_CFGPinMode(GPIO_port_t port, GPIO_PIN pin, GPIO_mode_t mode);
 GPIO_errCode_t GPIO_CFGOutType(GPIO_port_t port, GPIO_PIN pin, GPIO_outType_t type);
 GPIO_errCode_t GPIO_enuCFGAltern(GPIO_port_t port, GPIO_PIN pin, GPIO_altrntv_t alter);
-GPIO_errCode_t GPIO_InitPin(GPIO_strInit * str);
+GPIO_errCode_t GPIO_InitPin(const GPIO_strInit * str);
 
 
 
